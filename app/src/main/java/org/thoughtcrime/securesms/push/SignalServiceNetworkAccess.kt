@@ -16,6 +16,7 @@ import org.thoughtcrime.securesms.BuildConfig
 import org.thoughtcrime.securesms.keyvalue.SettingsValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.net.CustomDns
+import org.thoughtcrime.securesms.net.DebugRestCallInterceptor
 import org.thoughtcrime.securesms.net.DeprecatedClientPreventionInterceptor
 import org.thoughtcrime.securesms.net.DeviceTransferBlockingInterceptor
 import org.thoughtcrime.securesms.net.RemoteDeprecationDetectorInterceptor
@@ -168,6 +169,7 @@ class SignalServiceNetworkAccess(context: Context) {
   private val fTrustStore: TrustStore = DomainFrontingDigicertTrustStore(context)
 
   private val interceptors: List<Interceptor> = listOf(
+    DebugRestCallInterceptor(),
     StandardUserAgentInterceptor(),
     StorageServiceSizeLoggingInterceptor(),
     RemoteDeprecationDetectorInterceptor(this::getConfiguration),
